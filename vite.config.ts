@@ -74,6 +74,8 @@ function preloadFonts(): Plugin {
 }
 
 export default defineConfig({
+  // BASE=/travolaro/ no build do GitHub Pages (o site fica numa subpasta); '/' no domínio próprio
+  base: process.env.BASE || '/',
   plugins: [layout(), preloadFonts()],
   server: { host: '127.0.0.1', port: 5173 },
   preview: { host: '127.0.0.1', port: 4173 },

@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "build:pages": "BASE=/travolaro/ vite build && node scripts/pages-base.mjs /travolaro/",
     "imagens": "python3 -I scripts/otimizar-imagens.py"
   },
   "devDependencies": {

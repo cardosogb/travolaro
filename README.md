@@ -51,3 +51,13 @@ As configurações estão em `netlify.toml`.
 **Antes de ir para o domínio oficial** (tavolaroconstrutora.com.br): remova o cabeçalho
 `X-Robots-Tag: noindex` de `vercel.json` / `netlify.toml`. Ele existe para o link de teste não aparecer
 no Google como uma cópia do site da Tavolaro.
+
+**GitHub Pages (link de teste já ativo):** https://cardosogb.github.io/travolaro/ é publicado a partir
+do branch `gh-pages`. Para atualizar depois de mudar o site:
+
+```bash
+npm run build:pages
+```
+
+e envie o conteúdo de `dist/` para o branch `gh-pages`. Esse build coloca o site na subpasta
+`/travolaro/` e marca as páginas com `noindex`.
