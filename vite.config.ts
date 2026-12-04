@@ -79,5 +79,5 @@ export default defineConfig({
   plugins: [layout(), preloadFonts()],
   server: { host: '127.0.0.1', port: 5173 },
   preview: { host: '127.0.0.1', port: 4173 },
-  build: { rollupOptions: { input: pages() } },
+  build: { rollupOptions: { input: pages() }, chunkSizeWarningLimit: 600 },
 });
