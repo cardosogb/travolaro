@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contato · Tavolaro Construtora</title>
+  <meta name="description" content="Fale com a Tavolaro Construtora: WhatsApp (27) 98105-6933, telefone (27) 3080-4990, contato@tavolaroconstrutora.com.br. Shopping Montserrat, Serra, ES.">
+  <script>document.documentElement.classList.add('js')</script>
+  <!--@head-->
+  <script type="module" src="/src/scripts/main.ts"></script>
+</head>
+<body>
+<!--@header-->
+<main id="conteudo">
+  <section class="page-head">
+    <div class="wrap page-head__grid">
+      <h1>Fale com a Tavolaro</h1>
+      <p>Conte onde fica o terreno e o que você imagina para a casa. A conversa começa pelo canal que for mais fácil para você.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" aria-label="Canais de contato e mensagem">
+    <div class="wrap split">
+      <ul class="channels">
+        <li>%ICON:whatsapp%<div><span class="label">WhatsApp</span><a href="%WA%" target="_blank" rel="noopener">%CEL%</a></div></li>
+        <li>%ICON:phone%<div><span class="label">Telefone</span><a href="%TELHREF%">%TEL%</a></div></li>
+        <li>%ICON:mail%<div><span class="label">E-mail</span><a href="mailto:%EMAIL%">%EMAIL%</a></div></li>
+        <li>%ICON:pin%<div><span class="label">Escritório</span><address>%ENDERECO%<br>%CIDADE%</address><small>%HORARIO% · <a href="%MAPA%" target="_blank" rel="noopener" style="font:inherit;text-decoration:underline">abrir no mapa</a></small></div></li>
+      </ul>
+
+      <form class="form" data-wa-form novalidate aria-labelledby="form-titulo">
+        <h2 id="form-titulo" class="section__title" style="font-size:clamp(1.6rem,2.6vw,2.2rem)">Mensagem</h2>
+        <label><span>Nome</span><input name="nome" autocomplete="name" required></label>
+        <label><span>Telefone <small>(opcional)</small></span><input name="telefone" type="tel" autocomplete="tel" inputmode="tel"></label>
+        <label><span>Condomínio ou bairro do terreno <small>(opcional)</small></span><input name="local" placeholder="Ex.: Alphaville Jacuhy"></label>
+        <label><span>O que você precisa</span><textarea name="mensagem" required placeholder="Ex.: tenho um lote de 600 m² e quero construir uma casa de dois pavimentos."></textarea></label>
+        <p class="form__error" role="alert" aria-live="polite"></p>
+        <button class="btn btn--solid" type="submit">%ICON:whatsapp%<span>Enviar pelo WhatsApp</span></button>
+        <p class="form__hint">O botão abre o WhatsApp com a sua mensagem pronta. Nada é enviado antes de você confirmar lá. Prefere e-mail? Escreva para <a href="mailto:%EMAIL%">%EMAIL%</a>.</p>
+      </form>
+    </div>
+  </section>
+</main>
+<!--@footer-->
+</body>
+</html>

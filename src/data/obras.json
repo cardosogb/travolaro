@@ -1,0 +1,274 @@
+{
+  "_fonte": "Fichas copiadas do site antigo (home, seção Empreendimentos). Não inventar dados: o que não está aqui o cliente não informou.",
+  "destaques": [
+    {
+      "id": "jardins-veneza",
+      "condominio": "Jardins Veneza",
+      "img": "jardins-veneza",
+      "w": 1280,
+      "h": 720,
+      "alt": "Perspectiva da casa no Condomínio Jardins Veneza: volumes brancos em balanço, painéis de madeira, garagem para três carros e escada lateral entre palmeiras.",
+      "ficha": [
+        [
+          "Terreno",
+          "844,10",
+          "m²"
+        ],
+        [
+          "Área construída",
+          "456,96",
+          "m²"
+        ],
+        [
+          "Pavimentos",
+          "3",
+          ""
+        ],
+        [
+          "Suítes",
+          "4",
+          ""
+        ],
+        [
+          "Piscina",
+          "27,07",
+          "m²"
+        ],
+        [
+          "Deck",
+          "33,47",
+          "m²"
+        ],
+        [
+          "Campinho",
+          "68,72",
+          "m²"
+        ]
+      ],
+      "texto": "Três pavimentos, quatro suítes, piscina, deck e campinho no mesmo terreno."
+    },
+    {
+      "id": "alphaville-jacuhy",
+      "condominio": "Alphaville Jacuhy",
+      "img": "alphaville-jacuhy",
+      "w": 1280,
+      "h": 720,
+      "alt": "Perspectiva da casa no Condomínio Alphaville Jacuhy ao anoitecer: fachada grafite com moldura branca e painel de linhas iluminadas em dourado.",
+      "ficha": [
+        [
+          "Terreno",
+          "545,35",
+          "m²"
+        ],
+        [
+          "Área construída",
+          "259,36",
+          "m²"
+        ],
+        [
+          "Pavimentos",
+          "2",
+          ""
+        ],
+        [
+          "Quartos",
+          "4",
+          "3 suítes"
+        ],
+        [
+          "Piscina",
+          "20,46",
+          "m²"
+        ]
+      ],
+      "texto": "Casa moderna de dois pavimentos, com quatro quartos, três deles suítes, e piscina."
+    },
+    {
+      "id": "alphaville-3-praias",
+      "condominio": "Alphaville 3 Praias",
+      "img": "alphaville-3-praias",
+      "w": 1280,
+      "h": 720,
+      "alt": "Perspectiva da casa no Condomínio Alphaville 3 Praias ao anoitecer: pavilhão térreo de vidro e madeira, piscina com borda infinita e deck aberto para a vista.",
+      "ficha": [
+        [
+          "Piscina",
+          "borda infinita",
+          ""
+        ],
+        [
+          "Lazer",
+          "sauna e deck",
+          ""
+        ],
+        [
+          "Planta",
+          "espaços integrados",
+          ""
+        ]
+      ],
+      "texto": "Espaços amplos e integrados, piscina com borda infinita, sauna e deck com vista."
+    }
+  ],
+  "galeria": [
+    {
+      "img": "projeto-concreto-ripado-piscina",
+      "w": 1170,
+      "h": 915,
+      "alt": "Casa com pórtico de concreto, ripado de madeira, muro de pedra e piscina de borda infinita sobre a garagem."
+    },
+    {
+      "img": "projeto-02",
+      "w": 1280,
+      "h": 720,
+      "alt": "Sobrado claro com caixilhos altos, revestimento de mármore escuro na varanda e garagem lateral."
+    },
+    {
+      "img": "projeto-03",
+      "w": 1515,
+      "h": 873,
+      "alt": "Fachada com laje iluminada, jardineira no pavimento superior e acesso em degraus de luz."
+    },
+    {
+      "img": "projeto-ripado-garagem-preta",
+      "w": 1030,
+      "h": 645,
+      "alt": "Casa de três níveis com fachada em ripado de madeira, portão preto e escada iluminada."
+    },
+    {
+      "img": "projeto-04",
+      "w": 1280,
+      "h": 720,
+      "alt": "Casa em terreno inclinado com volumes brancos sobrepostos e garagem sob a varanda."
+    },
+    {
+      "img": "projeto-05",
+      "w": 1280,
+      "h": 720,
+      "alt": "Sobrado com volume azul-marinho em balanço e grandes panos de vidro."
+    },
+    {
+      "img": "projeto-marmore-preto-palmeiras",
+      "w": 1022,
+      "h": 648,
+      "alt": "Casa de esquina com painel de mármore preto, varanda em balanço e palmeiras no jardim."
+    },
+    {
+      "img": "projeto-06",
+      "w": 1280,
+      "h": 720,
+      "alt": "Casa estreita de três pavimentos com volume escuro e torre de vidro."
+    },
+    {
+      "img": "projeto-08",
+      "w": 1280,
+      "h": 720,
+      "alt": "Casa de linhas clássicas, branca, iluminada à noite, com colunas e portão em arco."
+    },
+    {
+      "img": "projeto-10",
+      "w": 1280,
+      "h": 720,
+      "alt": "Fachada com moldura de concreto, vidro do piso ao teto e painel dourado."
+    },
+    {
+      "img": "projeto-11",
+      "w": 1280,
+      "h": 720,
+      "alt": "Casa com embasamento de pedra, portão de madeira e varanda com vegetação."
+    },
+    {
+      "img": "projeto-12",
+      "w": 1280,
+      "h": 720,
+      "alt": "Sobrado de linhas clássicas com pórtico e varanda com guarda-corpo de ferro."
+    },
+    {
+      "img": "projeto-13",
+      "w": 1280,
+      "h": 720,
+      "alt": "Fundos de casa branca com piscina, deck de madeira e pérgola."
+    },
+    {
+      "img": "projeto-15",
+      "w": 1280,
+      "h": 720,
+      "alt": "Casa térrea com muro de vegetação e brise vertical na entrada."
+    },
+    {
+      "img": "projeto-16",
+      "w": 1280,
+      "h": 720,
+      "alt": "Casa larga com dois volumes em balanço e base escura."
+    },
+    {
+      "img": "projeto-17",
+      "w": 1280,
+      "h": 720,
+      "alt": "Sobrado com varanda verde, painel de madeira e garagem para dois carros."
+    },
+    {
+      "img": "projeto-18",
+      "w": 1280,
+      "h": 720,
+      "alt": "Casa com venezianas de madeira e fachada em tons de areia entre coqueiros."
+    },
+    {
+      "img": "projeto-20",
+      "w": 1280,
+      "h": 720,
+      "alt": "Sobrado escuro ao anoitecer com volumes marrons e garagem coberta."
+    }
+  ],
+  "videos": [
+    {
+      "id": "b2Nkyif2MnI",
+      "titulo": "Casa entregue no Boulevard Lagoa",
+      "ano": "2019"
+    },
+    {
+      "id": "AoS_VOvudS8",
+      "titulo": "Casa no Boulevard Lagoa",
+      "ano": "2019"
+    },
+    {
+      "id": "GqO9kt9MiEc",
+      "titulo": "Acabamentos das obras",
+      "ano": "2019"
+    }
+  ],
+  "condominios": [
+    {
+      "nome": "Alphaville Jacuhy",
+      "local": ""
+    },
+    {
+      "nome": "Alphaville 3 Praias",
+      "local": ""
+    },
+    {
+      "nome": "Jardins Veneza",
+      "local": ""
+    },
+    {
+      "nome": "Boulevard Lagoa",
+      "local": ""
+    },
+    {
+      "nome": "Riviera Park",
+      "local": ""
+    },
+    {
+      "nome": "Reserva Amary",
+      "local": ""
+    },
+    {
+      "nome": "Unique Residência",
+      "local": "Linhares"
+    },
+    {
+      "nome": "Bairro Colina",
+      "local": "Linhares"
+    }
+  ]
+}
