@@ -57,11 +57,11 @@ Valores do próprio cliente (usar como estão): **Compromisso** ("Combinou, entr
 
 ## Restrições
 
-- Marca: dourado `#EEAC4A`, grafite `#313C42`, preto e branco; Montserrat. Logos só em PNG: **[validar]**
+- Marca: dourado `#F8AF40`, grafite `#465761`, preto (cores do logo; o site antigo usava `#EEAC4A`/`#313C42`); Montserrat no site antigo. Logos só em PNG: **[validar]**
   se existe o arquivo vetorial (SVG, AI ou PDF) com quem fez a marca.
 - Sem depoimentos, prêmios ou números que o cliente não forneça.
 - Não usar imagens de banco nem as que parecem de outra construtora (lista em `assets-originais/README.md`).
-- Faltam fotos reais de casas entregues, do escritório e da equipe: pedir ao cliente.
+- Só há uma foto real de casa entregue (`assets-originais/cliente/`). Faltam fotos de outras obras entregues, do escritório e da equipe: pedir ao cliente.
 
 ## Problemas do site atual (para não repetir)
 
