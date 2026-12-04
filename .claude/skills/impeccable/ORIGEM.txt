@@ -1,0 +1,1 @@
+Origem: https://github.com/pbakaus/impeccable @ be9e260 (Apache-2.0). Hook automático desligado (opt-in via /impeccable hooks on).
