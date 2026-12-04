@@ -12,7 +12,7 @@ function pages(dir = root, out: Record<string, string> = {}) {
     if (SKIP.includes(f)) continue;
     const p = join(dir, f);
     if (statSync(p).isDirectory()) pages(p, out);
-    else if (f.endsWith('.html')) out[relative(root, p).replace(/\.html$/, '').replace(/\\/g, '/')] = p;
+    else if (f.endsWith('.html') && !f.startsWith('lab')) out[relative(root, p).replace(/\.html$/, '').replace(/\\/g, '/')] = p;
   }
   return out;
 }
@@ -79,5 +79,5 @@ export default defineConfig({
   plugins: [layout(), preloadFonts()],
   server: { host: '127.0.0.1', port: 5173 },
   preview: { host: '127.0.0.1', port: 4173 },
-  build: { rollupOptions: { input: pages() }, chunkSizeWarningLimit: 600 },
+  build: { rollupOptions: { input: pages() }, chunkSizeWarningLimit: 700 },
 });

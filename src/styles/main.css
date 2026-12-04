@@ -444,6 +444,7 @@ p { margin: 0; text-wrap: pretty; }
 .process.is-3d .steps li.is-active h3, .process.is-3d .steps li.is-active p, .process.is-3d .steps li.is-active::before { opacity: 1; }
 .process.is-3d .steps li h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
 .process.is-3d .steps li:last-child { min-height: 80vh; }
+.process.is-3d .steps li:nth-child(4) { min-height: 110vh; } /* a grua iça seis lajes: precisa de mais rolagem */
 .process.is-3d .steps li:last-child h3::after { display: none; }
 .process.is-3d .steps li h3::after {
   content: ''; display: block; width: 48px; height: 2px; margin-top: 12px; background: var(--gold);
@@ -461,9 +462,10 @@ p { margin: 0; text-wrap: pretty; }
   }
   .process.is-3d .steps { grid-row: 2; }
   .process.is-3d .steps li, .process.is-3d .steps li:last-child { min-height: 46svh; padding-top: 8svh; align-content: start; }
+  .process.is-3d .steps li:nth-child(4) { min-height: 90svh; }
   .process.is-3d .steps { padding-bottom: 24svh; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .process.is-3d .steps li { min-height: 0; padding: 22px 0; }
+  .process.is-3d .steps li, .process.is-3d .steps li:last-child, .process.is-3d .steps li:nth-child(4) { min-height: 0; padding: 22px 0; }
   .process.is-3d .steps li h3, .process.is-3d .steps li p, .process.is-3d .steps li::before { opacity: 1; }
 }
