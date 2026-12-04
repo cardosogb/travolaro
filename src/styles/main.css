@@ -185,13 +185,12 @@ p { margin: 0; text-wrap: pretty; }
 .hero__legend .facts { font-family: var(--display); font-stretch: 112%; color: var(--ink); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .js .hero__photo img { animation: acende 2.4s var(--ease) 0.2s both; }
-  .js .hero__photo .light { animation: traço 1.8s var(--ease) 0.5s both; }
-  .js .hero__text > * { animation: assenta 1.1s var(--ease) both; }
-  .js .hero__text > :nth-child(2) { animation-delay: 0.08s; }
-  .js .hero__text > :nth-child(3) { animation-delay: 0.16s; }
+  .js .abertura__intro > * { animation: assenta 1.1s var(--ease) both; }
+  .js .abertura__intro > :nth-child(2) { animation-delay: 0.08s; }
+  .js .abertura__intro > :nth-child(3) { animation-delay: 0.16s; }
+  .js .abertura__intro > :nth-child(4) { animation-delay: 0.6s; }
+  .js .obra-real .hero__photo.is-in .light { animation: traço 1.8s var(--ease) 0.4s both; }
 }
-@keyframes acende { from { filter: brightness(0.62) saturate(0.8); } to { filter: none; } }
 @keyframes traço { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes assenta { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
@@ -226,9 +225,9 @@ p { margin: 0; text-wrap: pretty; }
   font-family: var(--display); font-stretch: 125%; font-size: 0.8rem; letter-spacing: 0.1em; color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
-.steps h3 { font-size: 1.3rem; }
+.steps h2, .steps h3 { font-size: 1.3rem; }
 .steps p { color: var(--muted); max-width: 52ch; }
-.steps li:last-child h3::after {
+.steps li:last-child h2::after, .steps li:last-child h3::after {
   content: ''; display: block; width: 48px; height: 2px; margin-top: 10px; background: var(--gold);
 }
 @media (max-width: 700px) {
@@ -413,59 +412,98 @@ p { margin: 0; text-wrap: pretty; }
   .js [data-reveal].is-in { opacity: 1; transform: none; }
 }
 
-/* ---------------------------------------------------------------- protótipo: maquete 3D (?maquete=1) */
-.process__stage[hidden] { display: none; }
-.process.is-3d .process__body {
-  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(32px, 5vw, 72px); align-items: start;
-}
-.process.is-3d .steps { grid-column: 1; grid-row: 1; }
-.process__stage {
-  grid-column: 2; grid-row: 1;
-  position: sticky; top: calc(var(--nav-h) + max(24px, (100vh - var(--nav-h) - 640px) / 2));
-  height: min(calc(100vh - var(--nav-h) - 48px), 640px); min-height: 420px;
-  background: #f1ede6; border: 1px solid var(--line); overflow: hidden;
-  transition: border-color 0.6s var(--ease);
-}
-.process__stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.process__step, .process__note { position: absolute; z-index: 1; margin: 0; transition: color 0.6s var(--ease); }
-.process__step { top: 18px; left: 20px; color: var(--ink); }
-.process__note { bottom: 16px; right: 20px; font-size: 0.78rem; color: var(--muted); }
-.process__stage.is-night { border-color: var(--night-line); }
-.process__stage.is-night .process__step { color: #fff; }
-.process__stage.is-night .process__note { color: var(--night-text); }
+/* ---------------------------------------------------------------- abertura: a maquete que se constrói
+   Sem a maquete (sem WebGL ou sem JavaScript) a abertura é título + lista de etapas. Com ela, o palco
+   fica preso na tela e o texto rola por cima: à esquerda no computador, em cima no celular. */
+.abertura__intro { padding-block: clamp(32px, 6vw, 88px) clamp(40px, 6vw, 64px); }
+.abertura__intro .hero__lead { max-width: 38ch; }
+.abertura__intro .actions { margin-top: 36px; }
+.abertura__rolar { display: none; }
+.abertura__etapas { padding-bottom: clamp(72px, 10vw, 144px); margin-inline: auto; }
+.abertura__etapas .etapa { display: contents; }
 
-.process.is-3d .steps li {
-  margin-left: 0; min-height: 58vh; align-content: center;
-  grid-template-columns: 3rem minmax(0, 1fr);
-  border-top: 0; border-bottom: 0; padding: 0;
+.abertura.is-3d { display: grid; grid-template-columns: minmax(0, 1fr); }
+.abertura.is-3d > * { grid-column: 1; }
+.abertura__palco[hidden] { display: none; }
+.abertura__palco {
+  grid-row: 1 / span 2; position: sticky; top: var(--nav-h); z-index: 0;
+  height: calc(100svh - var(--nav-h)); overflow: hidden; background: #f1ede6;
 }
-.process.is-3d .steps li p { grid-column: 2; }
-.process.is-3d .steps li h3, .process.is-3d .steps li p, .process.is-3d .steps li::before { transition: opacity 0.5s var(--ease); opacity: 0.35; }
-.process.is-3d .steps li.is-active h3, .process.is-3d .steps li.is-active p, .process.is-3d .steps li.is-active::before { opacity: 1; }
-.process.is-3d .steps li h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
-.process.is-3d .steps li:last-child { min-height: 80vh; }
-.process.is-3d .steps li:nth-child(4) { min-height: 110vh; } /* a grua iça seis lajes: precisa de mais rolagem */
-.process.is-3d .steps li:last-child h3::after { display: none; }
-.process.is-3d .steps li h3::after {
-  content: ''; display: block; width: 48px; height: 2px; margin-top: 12px; background: var(--gold);
+.abertura__palco canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.4s var(--ease); }
+.abertura__palco.is-ready canvas { opacity: 1; }
+/* véu para o texto: claro de dia, escuro à noite (dois véus, para a troca ser um cruzamento) */
+.abertura__palco::before, .abertura__palco::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; transition: opacity 1s var(--ease);
+}
+.abertura__palco::before { background: linear-gradient(90deg, rgb(241 237 230 / 0.94) 0%, rgb(241 237 230 / 0.7) 26%, rgb(241 237 230 / 0) 46%); }
+.abertura__palco::after { background: linear-gradient(90deg, rgb(27 36 42 / 0.9) 0%, rgb(27 36 42 / 0.55) 26%, rgb(27 36 42 / 0) 46%); opacity: 0; }
+.abertura.is-night .abertura__palco::before { opacity: 0; }
+.abertura.is-night .abertura__palco::after { opacity: 1; }
+.abertura__palco .process__note { position: absolute; z-index: 1; margin: 0; bottom: 16px; right: 20px; font-size: 0.78rem; color: var(--muted); transition: color 0.6s var(--ease); }
+.abertura.is-night .process__note { color: var(--night-text); }
+
+.abertura.is-3d .abertura__intro {
+  grid-row: 1; z-index: 1; position: relative;
+  min-height: calc(100svh - var(--nav-h)); padding-block: 40px 32px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.abertura.is-3d .abertura__intro > * { max-width: min(34rem, 40%); }
+.abertura.is-3d .abertura__intro .hero__lead { color: var(--ink); opacity: 0.78; }
+.abertura.is-3d .abertura__rolar {
+  display: flex; align-items: center; gap: 14px; margin-top: auto; padding-top: 32px;
+  font-size: 0.82rem; color: var(--muted);
+}
+.abertura.is-3d .abertura__rolar::before { content: ''; width: 40px; height: 1px; background: currentColor; }
+
+.abertura.is-3d .abertura__etapas { grid-row: 2; z-index: 1; position: relative; padding-bottom: 0; }
+.abertura.is-3d .steps li { display: block; min-height: 100svh; margin-left: 0; padding: 0; border: 0; }
+.abertura.is-3d .steps li:nth-child(4) { min-height: 165svh; } /* a grua iça seis lajes: precisa de mais rolagem */
+.abertura.is-3d .steps li:last-child { min-height: 160svh; } /* anoitece e a casa fica acesa um pouco antes de o palco soltar */
+.abertura.is-3d .steps li::before { content: none; }
+.abertura.is-3d .etapa {
+  display: block; position: sticky; top: calc(var(--nav-h) + 30svh);
+  max-width: min(27rem, 36%); padding-block: 8px; margin-bottom: 28svh; /* uma legenda sai antes de a próxima chegar */
+}
+.abertura.is-3d .etapa::before {
+  content: counter(etapa, decimal-leading-zero);
+  display: block; margin-bottom: 14px;
+  font-family: var(--display); font-stretch: 125%; font-size: 0.8rem; letter-spacing: 0.1em; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.abertura.is-3d .etapa h2 { font-size: clamp(1.7rem, 2.8vw, 2.5rem); }
+.abertura.is-3d .etapa h2::after {
+  content: ''; display: block; width: 48px; height: 2px; margin-top: 14px; background: var(--gold);
   transform: scaleX(0); transform-origin: left; transition: transform 0.8s var(--ease);
 }
-.process.is-3d .steps li.is-active h3::after { transform: scaleX(1); }
+.abertura.is-3d .steps li.is-active .etapa h2::after { transform: scaleX(1); }
+.abertura.is-3d .etapa p { margin-top: 16px; font-size: 1.0625rem; color: var(--ink); opacity: 0.8; }
+.abertura.is-3d .etapa { opacity: 0.18; transition: opacity 0.5s var(--ease), color 0.6s var(--ease); }
+.abertura.is-3d .steps li.is-active .etapa { opacity: 1; }
+.abertura.is-night .etapa, .abertura.is-night .etapa p { color: #fff; }
+.abertura.is-night .etapa::before { color: var(--night-text); }
 
 @media (max-width: 860px) {
-  .process.is-3d .process__body { grid-template-columns: 1fr; }
-  .process__stage {
-    grid-column: 1; top: var(--nav-h); z-index: 2;
-    height: 50svh; min-height: 300px;
-    margin-inline: calc(-1 * var(--gutter));
-    border-inline: 0;
-  }
-  .process.is-3d .steps { grid-row: 2; }
-  .process.is-3d .steps li, .process.is-3d .steps li:last-child { min-height: 46svh; padding-top: 8svh; align-content: start; }
-  .process.is-3d .steps li:nth-child(4) { min-height: 90svh; }
-  .process.is-3d .steps { padding-bottom: 24svh; }
+  .abertura__palco::before { background: linear-gradient(180deg, rgb(241 237 230 / 0.95) 0%, rgb(241 237 230 / 0.75) 30%, rgb(241 237 230 / 0) 50%); }
+  .abertura__palco::after { background: linear-gradient(180deg, rgb(27 36 42 / 0.92) 0%, rgb(27 36 42 / 0.6) 30%, rgb(27 36 42 / 0) 50%); }
+  .abertura.is-3d .abertura__intro { justify-content: flex-start; padding-top: 28px; }
+  .abertura.is-3d .abertura__intro > * { max-width: none; }
+  .abertura.is-3d .abertura__intro .hero__title { font-size: clamp(2rem, 8.4vw, 2.6rem); }
+  .abertura.is-3d .abertura__intro .hero__lead { margin-top: 16px; font-size: 1rem; }
+  .abertura.is-3d .abertura__intro .actions { margin-top: 22px; }
+  .abertura.is-3d .etapa { top: calc(var(--nav-h) + 20px); max-width: none; }
+  .abertura.is-3d .etapa::before { margin-bottom: 8px; }
+  .abertura.is-3d .etapa h2 { font-size: 1.6rem; }
+  .abertura.is-3d .etapa h2::after { margin-top: 10px; }
+  .abertura.is-3d .etapa p { margin-top: 10px; font-size: 1rem; }
+  .abertura.is-3d .steps li:nth-child(4) { min-height: 140svh; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .process.is-3d .steps li, .process.is-3d .steps li:last-child, .process.is-3d .steps li:nth-child(4) { min-height: 0; padding: 22px 0; }
-  .process.is-3d .steps li h3, .process.is-3d .steps li p, .process.is-3d .steps li::before { opacity: 1; }
+  .abertura.is-3d .steps li, .abertura.is-3d .steps li:nth-child(4), .abertura.is-3d .steps li:last-child { min-height: 70svh; }
+  .abertura.is-3d .etapa { opacity: 1; }
 }
+
+/* a prova: a foto de uma obra entregue, logo depois da maquete */
+.obra-real { padding-block: clamp(72px, 10vw, 144px); }
+.obra-real .hero__grid { align-items: center; }
+.obra-real .hero__lead { color: var(--night-text); }
+.obra-real .hero__legend .facts { color: #fff; }

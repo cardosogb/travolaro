@@ -13,46 +13,45 @@
 <!--@header-->
 <main id="conteudo">
 
-  <section class="hero" aria-labelledby="hero-titulo">
-    <div class="hero__grid">
-      <div class="hero__text">
-        <h1 id="hero-titulo" class="hero__title">Construímos a sua casa, do projeto à chave.</h1>
-        <p class="hero__lead">Casas de alto padrão nos principais condomínios do Espírito Santo. A Tavolaro cuida de todas as etapas da obra, e você dedica o seu tempo ao que importa.</p>
-        <div class="actions">
-          <a class="btn btn--solid" href="%WA%" target="_blank" rel="noopener">%ICON:whatsapp%<span>Conversar no WhatsApp</span></a>
-          <a class="btn btn--line" href="/todos-os-imoveis/"><span>Ver obras</span></a>
-        </div>
+  <!-- abertura: a maquete se constrói enquanto a pessoa rola, e o texto das etapas passa por cima.
+       Sem WebGL (ou sem JavaScript) fica o título, a lista de etapas e, logo abaixo, a foto real. -->
+  <section class="abertura" aria-labelledby="hero-titulo" data-process>
+    <div class="abertura__palco" data-maquete-stage hidden>
+      <p class="process__note">Maquete ilustrativa</p>
+    </div>
+    <div class="abertura__intro wrap">
+      <h1 id="hero-titulo" class="hero__title">Construímos a sua casa, do projeto à chave.</h1>
+      <p class="hero__lead">Casas de alto padrão nos principais condomínios do Espírito Santo. A Tavolaro cuida de todas as etapas da obra, e você dedica o seu tempo ao que importa.</p>
+      <div class="actions">
+        <a class="btn btn--solid" href="%WA%" target="_blank" rel="noopener">%ICON:whatsapp%<span>Conversar no WhatsApp</span></a>
+        <a class="btn btn--line" href="/todos-os-imoveis/"><span>Ver obras</span></a>
       </div>
-      <figure class="hero__photo">
-        <!--@picture {"src":"casa-entregue-anoitecer","alt":"Casa térrea larga entregue pela Tavolaro, fotografada ao anoitecer: fachada de pedra escura, painéis de madeira e luzes quentes acesas sob as lajes.","w":1170,"h":751,"sizes":"(min-width: 900px) 60vw, 100vw","eager":true}-->
+      <p class="abertura__rolar" aria-hidden="true">Role para ver a obra</p>
+    </div>
+    <ol class="steps abertura__etapas wrap" aria-label="Do projeto à chave">
+      <li style="--i:0"><div class="etapa"><h2>Projeto</h2><p>Concepção do projeto a partir do seu terreno e do jeito que você quer morar.</p></div></li>
+      <li style="--i:1"><div class="etapa"><h2>Compras</h2><p>Materiais e equipamentos comprados e acompanhados pela construtora.</p></div></li>
+      <li style="--i:2"><div class="etapa"><h2>Equipe</h2><p>Gerenciamento da equipe de trabalho durante toda a obra.</p></div></li>
+      <li style="--i:3"><div class="etapa"><h2>Fabricação e montagem</h2><p>Fabricação e montagem de cada etapa da casa, com acompanhamento da construtora.</p></div></li>
+      <li style="--i:4"><div class="etapa"><h2>Entrega da chave</h2><p>Conclusão da obra e entrega da casa pronta para morar.</p></div></li>
+    </ol>
+  </section>
+
+  <!-- a prova: depois da maquete, a foto de uma obra entregue -->
+  <section class="obra-real on-night" aria-labelledby="processo-titulo">
+    <div class="hero__grid">
+      <div class="hero__text" data-reveal>
+        <h2 id="processo-titulo" class="section__title">Uma construtora só, do começo ao fim.</h2>
+        <p class="hero__lead">Você não precisa coordenar fornecedores, compras e equipes. A Tavolaro assume a obra completa e se compromete com o prazo e com tudo o que foi combinado.</p>
+      </div>
+      <figure class="hero__photo" data-reveal>
+        <!--@picture {"src":"casa-entregue-anoitecer","alt":"Casa térrea larga entregue pela Tavolaro, fotografada ao anoitecer: fachada de pedra escura, painéis de madeira e luzes quentes acesas sob as lajes.","w":1170,"h":751,"sizes":"(min-width: 900px) 60vw, 100vw"}-->
         <span class="light" aria-hidden="true"></span>
         <figcaption class="hero__legend">
           <p>Obra entregue pela Tavolaro, ao anoitecer.</p>
           <p class="facts"><span class="num">+100</span> obras entregues · <span class="num">100.000</span> m² construídos · <span class="num">13</span> anos</p>
         </figcaption>
       </figure>
-    </div>
-  </section>
-
-  <section class="section section--stone process" aria-labelledby="processo-titulo" data-process>
-    <div class="wrap">
-      <div class="section__head">
-        <h2 id="processo-titulo" class="section__title">Uma construtora só, do começo ao fim.</h2>
-        <p class="section__lead">Você não precisa coordenar fornecedores, compras e equipes. A Tavolaro assume a obra completa e se compromete com o prazo e com tudo o que foi combinado.</p>
-      </div>
-      <div class="process__body">
-        <div class="process__stage" data-maquete-stage hidden>
-          <p class="process__step label" data-maquete-step aria-hidden="true"></p>
-          <p class="process__note">Maquete ilustrativa</p>
-        </div>
-        <ol class="steps">
-          <li style="--i:0"><h3>Projeto</h3><p>Concepção do projeto a partir do seu terreno e do jeito que você quer morar.</p></li>
-          <li style="--i:1"><h3>Compras</h3><p>Materiais e equipamentos comprados e acompanhados pela construtora.</p></li>
-          <li style="--i:2"><h3>Equipe</h3><p>Gerenciamento da equipe de trabalho durante toda a obra.</p></li>
-          <li style="--i:3"><h3>Fabricação e montagem</h3><p>Fabricação e montagem de cada etapa da casa, com acompanhamento da construtora.</p></li>
-          <li style="--i:4"><h3>Entrega da chave</h3><p>Conclusão da obra e entrega da casa pronta para morar.</p></li>
-        </ol>
-      </div>
     </div>
   </section>
 

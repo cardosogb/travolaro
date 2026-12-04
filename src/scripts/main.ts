@@ -101,18 +101,13 @@ if (form) {
   });
 }
 
-// ---------------------------------------------------------------- protótipo: maquete 3D na seção do processo (?maquete=1)
-const process = document.querySelector<HTMLElement>('[data-process]');
-if (process && new URLSearchParams(location.search).has('maquete')) {
-  const stage = process.querySelector<HTMLElement>('[data-maquete-stage]')!;
-  const start = () =>
-    import('./maquete').then(({ initMaquete }) => {
-      stage.hidden = false;
-      if (!initMaquete(process)) stage.hidden = true;
-    });
-  // o three.js só é baixado quando a seção se aproxima da tela
-  const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: '600px 0px' });
-  io.observe(process);
-  // os links internos mantêm o protótipo ligado
-  document.querySelectorAll<HTMLAnchorElement>('a[href^="/"]').forEach((a) => { const u = new URL(a.href); u.searchParams.set('maquete', '1'); a.href = u.pathname + u.search + u.hash; });
+// ---------------------------------------------------------------- abertura: maquete 3D que se constrói com a rolagem
+// (?foto=1 mostra a abertura sem a maquete, como fica sem WebGL)
+const abertura = document.querySelector<HTMLElement>('[data-process]');
+if (abertura && !new URLSearchParams(location.search).has('foto')) {
+  const stage = abertura.querySelector<HTMLElement>('[data-maquete-stage]')!;
+  import('./maquete').then(({ initMaquete }) => {
+    stage.hidden = false;
+    if (!initMaquete(abertura)) stage.hidden = true;
+  });
 }

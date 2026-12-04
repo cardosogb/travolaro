@@ -77,7 +77,7 @@ type Nivel = 'alta' | 'media' | 'leve';
 export function initMaquete(section: HTMLElement) {
   const stage = section.querySelector<HTMLElement>('[data-maquete-stage]')!;
   const steps = [...section.querySelectorAll<HTMLElement>('.steps li')];
-  const label = stage.querySelector<HTMLElement>('[data-maquete-step]')!;
+  const label = stage.querySelector<HTMLElement>('[data-maquete-step]');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const params = new URLSearchParams(location.search);
   const forcado = params.get('q') as Nivel | null;
@@ -226,7 +226,11 @@ export function initMaquete(section: HTMLElement) {
     renderer.setSize(w, h, false);
     composer.setPixelRatio(pr);
     composer.setSize(w, h);
-    camera.aspect = w / h;
+    // a maquete sai do centro para dar lugar ao texto: à direita no computador, embaixo no celular
+    const largo = w > 860;
+    const sx = largo ? w * 0.17 : 0, sy = largo ? 0 : h * 0.17;
+    camera.aspect = (w + 2 * sx) / (h + 2 * sy);
+    camera.setViewOffset(w + 2 * sx, h + 2 * sy, 0, 0, w, h);
     camera.updateProjectionMatrix();
     dirty = true;
   }
@@ -242,7 +246,8 @@ export function initMaquete(section: HTMLElement) {
     const [azD, elD, dist0, tx, ty, tz] = camVals;
     const az = THREE.MathUtils.degToRad(azD + (reduce ? 0 : Math.sin(time * 0.11) * 1.6));
     const el = THREE.MathUtils.degToRad(elD);
-    const dist = dist0 * Math.max(1, 1.3 / camera.aspect);
+    // no celular o quadro é alongado para baixo (setViewOffset), o que aproxima: compensa na distância
+    const dist = dist0 * (w > 860 ? 1.22 : (1 + 0.34) * Math.max(1, 1.05 / (w / h)));
     target.set(tx, ty, tz);
     camera.position.set(tx + Math.sin(az) * Math.cos(el) * dist, ty + Math.sin(el) * dist, tz + Math.cos(az) * Math.cos(el) * dist);
     camera.lookAt(target);
@@ -292,21 +297,25 @@ export function initMaquete(section: HTMLElement) {
   let visivel = false;
   let shown = -1;
   let primeira = true;
+  let pronto = false;
+  let inicio = 0;
   // a etapa i ocupa [i/5, (i+1)/5] enquanto o seu bloco atravessa a linha de leitura
   const progress = () => {
     if (fixo !== null) return fixo;
     if (reduce) return 1;
-    const mid = innerHeight * (innerWidth <= 860 ? 0.8 : 0.55);
+    const mid = innerHeight * 0.6;
     let v = 0;
     steps.forEach((li, i) => {
       const r = li.getBoundingClientRect();
-      if (mid >= r.top) v = (i + clamp((mid - r.top) / r.height)) / steps.length;
+      // a última etapa termina 0,6 tela antes do fim: a casa acesa fica presa na tela um pouco
+      const alt = i === steps.length - 1 ? Math.max(1, r.height - innerHeight * 0.6) : r.height;
+      if (mid >= r.top) v = (i + clamp((mid - r.top) / alt)) / steps.length;
     });
     return clamp(v);
   };
 
   const cor = {
-    papel: new THREE.Color('#f1ede6'), crepusculo: new THREE.Color('#c9b6a4'), noite: new THREE.Color('#1b242a'),
+    papel: new THREE.Color('#f1ede6'), crepusculo: new THREE.Color('#7f8b97'), noite: new THREE.Color('#1b242a'),
     sol: new THREE.Color('#fff7ee'), lua: new THREE.Color('#9fb4d9'),
     ceu: new THREE.Color('#f1f2f2'), ceuNoite: new THREE.Color('#2c3d57'),
     chao: new THREE.Color('#b3ada3'), chaoNoite: new THREE.Color('#151a1e'),
@@ -400,12 +409,12 @@ export function initMaquete(section: HTMLElement) {
     hemi.groundColor.copy(cor.chao).lerp(cor.chaoNoite, n);
     scene.environmentIntensity = lerp(0.5, 0.07, n);
     renderer.toneMappingExposure = lerp(1.0, 1.3, n);
-    // o fundo passa pelo tom quente do crepúsculo em vez de um cinza
+    // o fundo passa pelo azul do crepúsculo, como na foto da obra entregue
     if (n < 0.5) bgAlvo.copy(cor.papel).lerp(cor.crepusculo, n * 2);
     else bgAlvo.copy(cor.crepusculo).lerp(cor.noite, n * 2 - 1);
     fundo(bgAlvo, renderer.toneMappingExposure, bg);
     stage.style.backgroundColor = `#${bgAlvo.getHexString()}`;
-    stage.classList.toggle('is-night', n > 0.5);
+    section.classList.toggle('is-night', n > 0.5);
     bloom.strength = 0.8 * n;
     bloom.enabled = n > 0.01;
 
@@ -414,7 +423,7 @@ export function initMaquete(section: HTMLElement) {
     if (step !== shown) {
       shown = step;
       steps.forEach((li, i) => li.classList.toggle('is-active', i === step));
-      label.textContent = `${String(step + 1).padStart(2, '0')} · ${STEPS[step]}`;
+      if (label) label.textContent = `${String(step + 1).padStart(2, '0')} · ${STEPS[step]}`;
     }
   };
 
@@ -428,18 +437,21 @@ export function initMaquete(section: HTMLElement) {
     last = now;
     const time = now / 1000;
 
-    if (primeira) { ps = p; primeira = false; }
+    if (primeira) { ps = p; primeira = false; inicio = now; }
+    // na abertura o traço do projeto se desenha sozinho, antes de qualquer rolagem
+    const alvo = reduce ? p : Math.max(p, Math.min(0.185, ((now - inicio) / 3400) * 0.185));
     // segue o texto com inércia e velocidade limitada: rolar rápido ainda mostra cada içamento
-    let d = (p - ps) * (1 - Math.exp(-dt * 3.2));
+    let d = (alvo - ps) * (1 - Math.exp(-dt * 3.2));
     const vmax = 0.16 * dt;
     d = clamp(d, -vmax, vmax);
-    ps = Math.abs(p - ps) < 0.0004 ? p : ps + d;
+    ps = Math.abs(alvo - ps) < 0.0004 ? alvo : ps + d;
 
     aplicar(ps, time);
     gente.update(time, dt);
     placeCamera(ps, time);
     composer.render(dt);
     dirty = false;
+    if (!pronto) { pronto = true; stage.classList.add('is-ready'); }
 
     // cai um nível de qualidade se os quadros passarem de ~28 ms por dois segundos
     if (!forcado && dt < 0.1) {
@@ -461,13 +473,13 @@ export function initMaquete(section: HTMLElement) {
 
   const onScroll = () => { p = progress(); if (reduce) { dirty = true; loop(); } };
   addEventListener('scroll', onScroll, { passive: true });
+  section.classList.add('is-3d');
   setNivel(nivel);
   onScroll();
   ps = p;
   aplicar(ps, 0);
   placeCamera(ps, 0);
   composer.render();
-  section.classList.add('is-3d');
   (window as unknown as { __maquete?: object }).__maquete = { renderer, get ps() { return ps; }, get nivel() { return nivel; } };
   return true;
 }

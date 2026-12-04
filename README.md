@@ -22,7 +22,7 @@ npm run preview    # serve dist/ em http://127.0.0.1:4173
 | `src/data/obras.json` | Obras com ficha, galeria, vídeos e condomínios. Editar aqui atualiza todas as páginas. |
 | `src/styles/main.css` | Sistema visual |
 | `src/scripts/main.ts` | Menu do celular, galeria ampliada, vídeos e formulário |
-| `src/scripts/maquete.ts`, `src/three/` | Protótipo da maquete 3D (só com `?maquete=1`): casa, grua, vegetação, pessoas e materiais. `?p=0.65` congela a etapa e `?q=alta\|media\|leve` força a qualidade. `lab-grua.html` e `lab-paisagem.html` são bancadas de teste (não entram no build) |
+| `src/scripts/maquete.ts`, `src/three/` | Maquete 3D da abertura: a casa se constrói conforme a rolagem (casa, grua, vegetação, pessoas e materiais). Sem WebGL a abertura vira título + etapas e a foto real logo abaixo. `?foto=1` mostra essa versão, `?p=0.65` congela a etapa e `?q=alta\|media\|leve` força a qualidade. `lab-grua.html` e `lab-paisagem.html` são bancadas de teste (não entram no build) |
 | `public/img/` | Imagens em WebP, geradas por `npm run imagens` a partir de `assets-originais/` |
 | `public/brand/` | Logos e favicons (recortados dos PNG originais, sem recolorir) |
 | `assets-originais/` | Backup do site antigo e imagens enviadas pelo cliente (ver o README da pasta) |
